@@ -1,0 +1,104 @@
+ASTROVO — Multiplayer Mode (1v1 Online) Specification
+Overview
+Multiplayer is a real-time 1 vs 1 survival duel.
+
+Both players play on identical obstacle/coin/power-up patterns so the match is purely about skill, not randomness.
+
+Last player alive wins.
+
+If both survive until the end of the timer, the higher score wins.
+
+Joining a Match
+Create Room
+
+One player (Host) presses “Create Room” in the Multiplayer menu.
+
+Game generates a join code (4–6 alphanumeric characters, e.g., B7QX).
+
+Host’s name and status (“Not Ready” by default) are shown in the lobby.
+
+Join Room
+
+Second player selects “Join Room” and enters the join code.
+
+The game connects them to the same lobby as the Host.
+
+Their name and status also appear in the lobby.
+
+Lobby Screen
+Displays:
+
+Room code.
+
+Two player slots (name + Ready status).
+
+“Ready” button for each player.
+
+Players can toggle Ready/Not Ready.
+
+When both players are Ready, the server:
+
+Generates a shared random seed (used to generate all spawns identically for both players).
+
+Sends a start time (e.g., 2 seconds in the future) for synchronized match start.
+
+Sends a countdown (“3…2…1…Go!”) to both clients.
+
+Gameplay in Multiplayer
+Identical Environment:
+
+Both players’ games run the same obstacle, coin, and power-up patterns using the shared seed and synchronized start time.
+
+This means each player faces exactly the same challenge.
+
+Player Controls:
+
+Same as singleplayer — tap anywhere to instantly reverse UFO’s movement direction.
+
+Lives:
+
+One hit = death (unless a shield power-up is active).
+
+If a player dies, they are eliminated immediately.
+
+Winning Conditions:
+
+If one player dies first → the other wins instantly.
+
+If both survive until the end of the timer → the player with the higher score wins.
+
+Networking / Data Flow
+From Client → Server:
+
+Player ready status (ready: true/false).
+
+Score updates during match.
+
+Death notification (dead event).
+
+From Server → Clients:
+
+Lobby updates (players in room, ready status).
+
+Start signal (shared seed + start time).
+
+Opponent’s score updates.
+
+Opponent’s death.
+
+UI in Multiplayer Game
+HUD:
+
+Player’s score.
+
+Opponent’s score.
+
+Timer (optional if there’s a time limit).
+
+End Screen:
+
+Winner/Loser message.
+
+Player’s score + opponent’s score.
+
+Option to rematch or return to menu.
